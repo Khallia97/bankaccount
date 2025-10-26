@@ -23,8 +23,8 @@ public:
 
     void deposit(double amount) {
         if (amount > 0) {
-            balance += amount;
-            cout << "Deposited $" << fixed << setprecision(2) << amount << endl;
+            balance += amount;     //adds to balance
+            cout << "Deposited $" << fixed << setprecision(2) << amount << endl;   //control decimal places and notation
         } else {
             cout << "Invalid deposit amount.\n";
         }
@@ -34,22 +34,22 @@ public:
         if (amount <= 0) {
             cout << "Invalid withdrawal amount.\n";
         } else if (balance - amount < 1.0) {
-            cout << "Cannot withdraw. Minimum $1 must remain in account.\n";
+            cout << "Cannot withdraw. $1 must remain in account.\n";
         } else {
-            balance -= amount;
-            cout << "Withdrew $" << fixed << setprecision(2) << amount << endl;
+            balance -= amount;    // subtracts from balance
+            cout << "Withdraw $" << fixed << setprecision(2) << amount << endl;  
         }
     }
 
     void display() const {
-        cout << "Account #" << accNbr << " | Balance: $" 
+        cout << "Account #" << accNbr << " Balance: $" 
              << fixed << setprecision(2) << balance << endl;
     }
 };
 
 class Bank {
 private:
-    Account** accounts;     // dynamic array of pointers
+    Account** accounts;     // dynamic array of pointers of type Account
     int numAccounts;        // number of active accounts
     int capacity;           // current array capacity
     Account* currentAccount;
@@ -71,9 +71,9 @@ public:
         char choice;
         do {
             printMenu();
-            cout << "Enter choice: ";
+            cout << "Select choice: ";
             cin >> choice;
-            choice = toupper(choice);
+            choice = toupper(choice);    //to recognize upper and lowercase selections
 
             switch (choice) {
                 case 'O': openAcc(); break;
@@ -91,7 +91,7 @@ public:
     }
 
     void printMenu() {
-        cout << "\n----- BANK MENU -----\n";
+        cout << "\n *-* BANK MENU *-*\n";
         cout << "[O] Open Account\n";
         cout << "[S] Select Account\n";
         cout << "[D] Deposit\n";
@@ -104,18 +104,16 @@ public:
                  << " | Balance: $" << fixed << setprecision(2)
                  << currentAccount->getBalance() << "\n";
         } else {
-            cout << "\nNo account currently selected.\n";
-        }
-        cout << "---------------------\n";
+            cout << "\nNo account selected.\n";
     }
 
     void openAcc() {
         int number;
         double balance;
-        cout << "Enter new account number: ";
+        cout << "Enter a new account number: ";
         cin >> number;
 
-        if (findAccount(number) != -1) {
+        if (findAccount(number) != -1) {     //-1 flags account number as used or unused
             cout << "Account already exists!\n";
             return;
         }
@@ -123,7 +121,7 @@ public:
         cout << "Enter starting balance: ";
         cin >> balance;
         if (balance < 1) {
-            cout << "Minimum $1 required to open account.\n";
+            cout << "Minimum of $1 is required to open a new account.\n";
             return;
         }
 
@@ -190,12 +188,12 @@ public:
         }
 
         double total = 0;
-        cout << "\n--- List of Accounts ---\n";
+        cout << "\n*-* List of Accounts *-*\n";
         for (int i = 0; i < numAccounts; i++) {
             accounts[i]->display();
             total += accounts[i]->getBalance();
         }
-        cout << "------------------------\n";
+        cout << "\n";
         cout << "Total Assets: $" << fixed << setprecision(2) << total << endl;
     }
 
