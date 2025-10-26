@@ -216,13 +216,13 @@ private:
 
     void resizeArray() {
         int newCapacity = capacity * 2;
-        Account** newArray = new Account*[newCapacity];
+        Account** newArray = new Account*[newCapacity];  //using new keyword to allocate separate space for 'alias' that is now twice as big
         for (int i = 0; i < numAccounts; i++) {
             newArray[i] = accounts[i];
         }
         delete[] accounts;
         accounts = newArray;
-        capacity = newCapacity;
+        capacity = newCapacity;  
         cout << "Array size doubled to " << capacity << " accounts.\n";
     }
 
